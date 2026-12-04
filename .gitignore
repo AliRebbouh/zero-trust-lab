@@ -1,0 +1,9 @@
+*.tfstate
+*.tfstate.*
+.terraform/
+terraform.tfvars
+*.pem
+*.key
+.vault_pass
+.env
+.azure/
