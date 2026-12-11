@@ -48,4 +48,3 @@ resource "azurerm_linux_virtual_machine" "vm" {
   }
 }
 
-# vm_public_ip = "68.210.224.90"
