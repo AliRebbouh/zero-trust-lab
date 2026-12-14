@@ -7,3 +7,4 @@ terraform.tfvars
 .vault_pass
 .env
 .azure/
+configs/pomerium/config.yaml
