@@ -1,0 +1,14 @@
+authenticate_service_url: https://authenticate.zt.lab
+idp_provider: oidc
+idp_provider_url: http://10.0.40.10:8080/realms/zt-lab
+idp_client_id: pomerium
+idp_client_secret: SECRET_KEYCLOAK
+shared_secret: SHARED_SECRET
+cookie_secret: COOKIE_SECRET
+routes:
+  - from: https://app.zt.lab
+    to: http://whoami:80
+    policy:
+      - allow:
+          and:
+            - authenticated_user: true
