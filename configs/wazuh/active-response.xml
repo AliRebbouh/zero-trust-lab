@@ -1,0 +1,7 @@
+In the <ossec_config> file, the <active-response> section defines the configuration for active responses in Wazuh. The provided snippet specifies an active response that uses the "firewall-drop" command to block traffic from IP addresses associated with specific rules (5712 and 5763). The response is executed locally, and the blocked IP addresses will be unblocked after a timeout period of 180 seconds.
+<active-response>
+<command>firewall-drop</command>
+<location>local</location>
+<rules_id>5712,5763</rules_id>
+<timeout>180</timeout>
+</active-response>
