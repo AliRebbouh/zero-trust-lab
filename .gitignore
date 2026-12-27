@@ -8,3 +8,5 @@ terraform.tfvars
 .env
 .azure/
 configs/pomerium/config.yaml
+configs/pomerium/config.yaml
+configs/keycloak/realm-export.json
