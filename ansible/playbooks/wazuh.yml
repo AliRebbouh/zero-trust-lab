@@ -1,0 +1,6 @@
+---
+- name: Deploy Wazuh agents
+  hosts: agents
+  become: true
+  roles:
+    - role: wazuh-agent

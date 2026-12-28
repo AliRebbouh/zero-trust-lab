@@ -1,0 +1,36 @@
+---
+- name: Download agent on control node
+  ansible.builtin.get_url:
+    url: "https://packages.wazuh.com/4.x/apt/pool/main/w/wazuh-agent/{{ wazuh_deb }}"
+    dest: "/tmp/{{ wazuh_deb }}"
+    mode: "0644"
+  delegate_to: localhost
+  become: false
+  run_once: true
+  vars:
+    wazuh_deb: wazuh-agent_4.10.5-1_amd64.deb
+
+- name: Copy package to host
+  ansible.builtin.copy:
+    src: /tmp/wazuh-agent_4.10.5-1_amd64.deb
+    dest: /tmp/wazuh-agent.deb
+    mode: "0644"
+
+- name: Install agent
+  ansible.builtin.apt:
+    deb: /tmp/wazuh-agent.deb
+  environment:
+    WAZUH_MANAGER: "10.0.40.20"
+    WAZUH_AGENT_NAME: "{{ inventory_hostname }}"
+
+- name: Hold agent version
+  ansible.builtin.dpkg_selections:
+    name: wazuh-agent
+    selection: hold
+
+- name: Enable and start agent
+  ansible.builtin.systemd_service:
+    name: wazuh-agent
+    enabled: true
+    state: started
+    daemon_reload: true
