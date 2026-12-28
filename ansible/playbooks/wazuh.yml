@@ -3,4 +3,4 @@
   hosts: agents
   become: true
   roles:
-    - role: wazuh-agent
+    - role: wazuh_agent
